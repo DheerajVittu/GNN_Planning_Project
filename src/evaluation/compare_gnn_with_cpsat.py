@@ -99,6 +99,8 @@ def calculate_demand_metrics(scenario, solution):
     total_required = 0
     total_fulfilled = 0
     incidents_served = 0
+    served_incident_ids = []
+    fulfilled_by_incident = {}
 
     for incident in scenario["incidents"]:
 
@@ -112,6 +114,7 @@ def calculate_demand_metrics(scenario, solution):
         }
 
         incident_fulfilled = 0
+        fulfilled_by_incident[incident_id] = {}
 
         for device_type, required in requirements.items():
 
@@ -120,13 +123,14 @@ def calculate_demand_metrics(scenario, solution):
             )
 
             fulfilled = min(required, assigned)
-
+            fulfilled_by_incident[incident_id][device_type] = fulfilled
             total_required += required
             total_fulfilled += fulfilled
             incident_fulfilled += fulfilled
 
         if incident_fulfilled > 0:
             incidents_served += 1
+            served_incident_ids.append(incident_id)
 
     coverage_percentage = (
         incidents_served / len(scenario["incidents"]) * 100
@@ -139,12 +143,14 @@ def calculate_demand_metrics(scenario, solution):
 
     return {
         "incidents_served": incidents_served,
+        "served_incident_ids": sorted(served_incident_ids),
         "total_incidents": len(scenario["incidents"]),
         "coverage_percentage": coverage_percentage,
         "total_required": total_required,
         "total_fulfilled": total_fulfilled,
         "unmet": total_required - total_fulfilled,
-        "fulfillment_percentage": fulfillment_percentage
+        "fulfillment_percentage": fulfillment_percentage,
+        "fulfilled_by_incident": fulfilled_by_incident
     }
 
 
@@ -480,27 +486,22 @@ def main():
         ]
 
         comparable_gaps = []
+        absolute_gaps = []
 
         for result in group_results:
             cp = result["cpsat"]
             gn = result["gnn"]
 
-            same_incident_coverage = (
-                cp["demand"]["incidents_served"]
-                == gn["demand"]["incidents_served"]
-            )
-
-            same_device_fulfillment = (
-                cp["demand"]["total_fulfilled"]
-                == gn["demand"]["total_fulfilled"]
+            same_fulfillment_profile = (
+                cp["demand"]["fulfilled_by_incident"]
+                == gn["demand"]["fulfilled_by_incident"]
             )
 
             cp_objective = cp["objective"]["total_objective"]
             gn_objective = gn["objective"]["total_objective"]
 
             if (
-                same_incident_coverage
-                and same_device_fulfillment
+                same_fulfillment_profile
                 and cp_objective > 0
             ):
                 gap = (
@@ -509,6 +510,7 @@ def main():
                 ) * 100
 
                 comparable_gaps.append(gap)
+                absolute_gaps.append(abs(gap))
 
         count = len(group_results)
 
@@ -569,6 +571,10 @@ def main():
             print(
                 "Average objective gap (comparable scenarios):",
                 f"{sum(comparable_gaps) / len(comparable_gaps):.2f}%"
+            )
+            print(
+                "Mean absolute objective gap:",
+                f"{sum(absolute_gaps) / len(absolute_gaps):.2f}%"
             )
 
             exact_matches = sum(

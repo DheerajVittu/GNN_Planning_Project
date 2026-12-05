@@ -618,177 +618,380 @@ def decode_assignments(
         assigned_devices_by_vehicle[vehicle_id].append(radio_id)
 
     # --------------------------------------------------
-    # STEP 6: ALLOCATE INCIDENT REQUIREMENTS
+
     # --------------------------------------------------
+    # STEP 6: GLOBAL DEMAND-AWARE EQUIPMENT ALLOCATION
+    # --------------------------------------------------
+
+    # Build ID-to-index lookups for graph nodes.
+    device_index_by_id = {
+        device_id: index
+        for index, device_id in enumerate(device_ids)
+    }
+
+    vehicle_index_by_id = {
+        vehicle_id: index
+        for index, vehicle_id in enumerate(vehicle_ids)
+    }
+
+    incident_index_by_id = {
+        incident_id: index
+        for index, incident_id in enumerate(incident_ids)
+    }
+
+    # Count non-Radio devices currently assigned to each incident.
+    # At this point, these should be the Radio assignments from Step 5.
+    def get_incident_device_counts():
+
+        counts = defaultdict(int)
+
+        for assignment in solution.device_assignments:
+
+            vehicle_index = vehicle_index_by_id.get(
+                assignment.vehicle_id
+            )
+
+            if vehicle_index is None:
+                continue
+
+            incident_index = selected_incidents.get(vehicle_index)
+
+            if incident_index is None:
+                continue
+
+            incident_id = incident_ids[incident_index]
+            device_type = device_by_id[
+                assignment.device_id
+            ]["device_type"]
+
+            if device_type.lower() == "radio":
+                continue
+
+            counts[(incident_id, device_type)] += 1
+
+        return counts
+
+    # Generate all currently feasible device-vehicle candidates.
+    # The same physical device may appear in multiple candidate pairs,
+    # but it can be selected only once.
+    def build_global_candidates():
+
+        assigned_counts = get_incident_device_counts()
+        candidates_by_requirement = defaultdict(list)
+
+        for incident in incidents:
+
+            incident_id = incident["incident_id"]
+
+            if incident_id not in incident_index_by_id:
+                continue
+
+            incident_index = incident_index_by_id[incident_id]
+
+            assigned_vehicle_indices = [
+                index
+                for index in vehicles_per_incident.get(
+                    incident_id, []
+                )
+                if (
+                    index in selected_incidents
+                    and selected_incidents[index] == incident_index
+                )
+            ]
+
+            if not assigned_vehicle_indices:
+                continue
+
+            for device_type, required_quantity in (
+                incident["required_devices"].items()
+            ):
+
+                if device_type.lower() == "radio":
+                    continue
+
+                if required_quantity <= 0:
+                    continue
+
+                remaining = (
+                    required_quantity
+                    - assigned_counts[(incident_id, device_type)]
+                )
+
+                if remaining <= 0:
+                    continue
+
+                requirement_key = (incident_id, device_type)
+
+                for device in devices:
+
+                    device_id = device["device_id"]
+
+                    if device["device_type"] != device_type:
+                        continue
+
+                    if device_id not in available_device_ids:
+                        continue
+
+                    if device_id in assigned_device_ids:
+                        continue
+
+                    device_index = device_index_by_id.get(device_id)
+
+                    if device_index is None:
+                        continue
+
+                    for vehicle_index in assigned_vehicle_indices:
+
+                        vehicle_id = vehicle_ids[vehicle_index]
+                        vehicle = vehicle_by_id[vehicle_id]
+
+                        # Check the current loading capacity.
+                        if not _can_add_device(
+                            device,
+                            vehicle,
+                            assigned_devices_by_vehicle[vehicle_id],
+                            device_by_id
+                        ):
+                            continue
+
+                        # Require an existing GNN candidate edge.
+                        score = device_vehicle_score_lookup.get(
+                            (device_index, vehicle_index),
+                            float("-inf")
+                        )
+
+                        if score == float("-inf"):
+                            continue
+
+                        candidates_by_requirement[
+                            requirement_key
+                        ].append({
+                            "incident_id": incident_id,
+                            "device_type": device_type,
+                            "device_id": device_id,
+                            "vehicle_id": vehicle_id,
+                            "score": score,
+                            "cost": device["operating_cost"]
+                        })
+
+        return candidates_by_requirement
+
+    # Select one candidate and update all allocation structures.
+    def assign_global_candidate(candidate):
+
+        device_id = candidate["device_id"]
+        vehicle_id = candidate["vehicle_id"]
+
+        solution.device_assignments.append(
+            DeviceAssignment(
+                device_id=device_id,
+                vehicle_id=vehicle_id
+            )
+        )
+
+        assigned_device_ids.add(device_id)
+
+        assigned_devices_by_vehicle[vehicle_id].append(
+            device_id
+        )
+
+    # --------------------------------------------------
+    # ROUND 1: GIVE UNCOVERED INCIDENTS AN OPPORTUNITY
+    # --------------------------------------------------
+
+    print("\n[GDEA] Starting global incident-coverage allocation")
+
+    while True:
+
+        candidates_by_requirement = build_global_candidates()
+
+        # Combine requirements belonging to the same incident.
+        candidates_by_incident = defaultdict(list)
+
+        for requirement_key, candidates in (
+            candidates_by_requirement.items()
+        ):
+
+            incident_id, _ = requirement_key
+
+            for candidate in candidates:
+                candidates_by_incident[incident_id].append(
+                    candidate
+                )
+
+        assigned_counts = get_incident_device_counts()
+
+        uncovered_options = []
+
+        for incident in incidents:
+
+            incident_id = incident["incident_id"]
+
+            already_receiving_devices = any(
+                count > 0
+                for (assigned_incident_id, _), count
+                in assigned_counts.items()
+                if assigned_incident_id == incident_id
+            )
+
+            if already_receiving_devices:
+                continue
+
+            candidates = candidates_by_incident.get(
+                incident_id, []
+            )
+
+            if not candidates:
+                continue
+
+            # Count distinct physical devices, not candidate pairs.
+            unique_devices = {
+                candidate["device_id"]
+                for candidate in candidates
+            }
+
+            best_candidate = min(
+                candidates,
+                key=lambda candidate: (
+                    candidate["cost"],
+                    -candidate["score"],
+                    candidate["device_id"],
+                    candidate["vehicle_id"]
+                )
+            )
+
+            uncovered_options.append((
+                len(unique_devices),
+                best_candidate["cost"],
+                -best_candidate["score"],
+                incident_id,
+                best_candidate
+            ))
+
+        if not uncovered_options:
+            break
+
+        # Prefer the incident with the fewest feasible physical devices.
+        # Then prefer lower operating cost and higher GNN score.
+        uncovered_options.sort(
+            key=lambda item: (
+                item[0],
+                item[1],
+                item[2],
+                item[3]
+            )
+        )
+
+        selected_candidate = uncovered_options[0][4]
+
+        assign_global_candidate(selected_candidate)
+
+        print(
+            f"[GDEA COVERAGE] Incident="
+            f"{selected_candidate['incident_id']} | "
+            f"Device={selected_candidate['device_id']} | "
+            f"Type={selected_candidate['device_type']} | "
+            f"Vehicle={selected_candidate['vehicle_id']}"
+        )
+
+    # --------------------------------------------------
+    # ROUND 2: FULFIL REMAINING EQUIPMENT REQUIREMENTS
+    # --------------------------------------------------
+
+    print("\n[GDEA] Starting global equipment-fulfilment allocation")
+
+    while True:
+
+        candidates_by_requirement = build_global_candidates()
+
+        requirement_options = []
+
+        for requirement_key, candidates in (
+            candidates_by_requirement.items()
+        ):
+
+            if not candidates:
+                continue
+
+            incident_id, device_type = requirement_key
+
+            # Count distinct physical devices available for this demand.
+            unique_devices = {
+                candidate["device_id"]
+                for candidate in candidates
+            }
+
+            best_candidate = min(
+                candidates,
+                key=lambda candidate: (
+                    candidate["cost"],
+                    -candidate["score"],
+                    candidate["device_id"],
+                    candidate["vehicle_id"]
+                )
+            )
+
+            requirement_options.append((
+                len(unique_devices),
+                best_candidate["cost"],
+                -best_candidate["score"],
+                incident_id,
+                device_type,
+                best_candidate
+            ))
+
+        if not requirement_options:
+            break
+
+        # Prioritise the most constrained remaining requirement.
+        requirement_options.sort(
+            key=lambda item: (
+                item[0],
+                item[1],
+                item[2],
+                item[3],
+                item[4]
+            )
+        )
+
+        selected_candidate = requirement_options[0][5]
+
+        assign_global_candidate(selected_candidate)
+
+        print(
+            f"[GDEA FULFILMENT] Incident="
+            f"{selected_candidate['incident_id']} | "
+            f"Device={selected_candidate['device_id']} | "
+            f"Type={selected_candidate['device_type']} | "
+            f"Vehicle={selected_candidate['vehicle_id']} | "
+            f"Cost={selected_candidate['cost']}"
+        )
+
+    # --------------------------------------------------
+    # STEP 6: FINAL ALLOCATION DIAGNOSTIC
+    # --------------------------------------------------
+
+    print("\n[GDEA] DEVICE FULFILMENT AFTER GLOBAL ALLOCATION")
+
+    final_counts = get_incident_device_counts()
 
     for incident in incidents:
 
         incident_id = incident["incident_id"]
 
-        assigned_vehicle_indices = vehicles_per_incident.get(
-            incident_id, []
-        )
+        counts = {
+            device_type: count
+            for (assigned_incident_id, device_type), count
+            in final_counts.items()
+            if assigned_incident_id == incident_id
+        }
 
-        # Keep only vehicles that successfully received a Radio.
-        assigned_vehicle_indices = [
-            index for index in assigned_vehicle_indices
-            if index in selected_incidents
-        ]
+        print(incident_id, counts)
 
-        if not assigned_vehicle_indices:
-            continue
-
-        required_devices = incident["required_devices"]
-
-        for device_type, required_quantity in required_devices.items():
-
-            # Radio is handled separately as mandatory vehicle equipment.
-            if device_type.lower() == "radio":
-                continue
-
-            candidates = []
-
-            for device in devices:
-
-                device_id = device["device_id"]
-
-                if device["device_type"] != device_type:
-                    continue
-
-                if device_id not in available_device_ids:
-                    continue
-
-                if device_id in assigned_device_ids:
-                    continue
-
-                try:
-                    device_index = device_ids.index(device_id)
-                except ValueError:
-                    continue
-
-                for vehicle_index in assigned_vehicle_indices:
-
-                    vehicle_id = vehicle_ids[vehicle_index]
-                    vehicle = vehicle_by_id[vehicle_id]
-
-                    if not _can_add_device(
-                        device,
-                        vehicle,
-                        assigned_devices_by_vehicle[vehicle_id],
-                        device_by_id
-                    ):
-                        continue
-
-                    score = device_vehicle_score_lookup.get(
-                        (device_index, vehicle_index),
-                        float("-inf")
-                    )
-
-                    if score != float("-inf"):
-                        candidates.append((
-                            score,
-                            device_id,
-                            vehicle_id
-                        ))
-            unique_candidate_devices = {
-                item[1] for item in candidates
-            }
-
-            print(
-                f"[STEP 6] Incident={incident_id}, "
-                f"Type={device_type}, "
-                f"Required={required_quantity}, "
-                f"Unique candidate devices={len(unique_candidate_devices)}, "
-                f"Candidate pairs={len(candidates)}"
-            )
-            candidates.sort(
-                key=lambda item: item[0],
-                reverse=True
-            )
-
-            allocated = 0
-            capacity_rejections = 0
-            already_assigned_skips = 0
-            for score, device_id, vehicle_id in candidates:
-
-                if allocated >= required_quantity:
-                    break
-
-                if device_id in assigned_device_ids:
-                    already_assigned_skips += 1
-                    continue
-
-                device = device_by_id[device_id]
-                vehicle = vehicle_by_id[vehicle_id]
-
-                # Recheck capacity because previous assignments
-                # may have consumed some loading space.
-                if not _can_add_device(
-                    device,
-                    vehicle,
-                    assigned_devices_by_vehicle[vehicle_id],
-                    device_by_id
-                ):
-                    capacity_rejections += 1
-                    print(
-                        f"[STEP 6 REJECTED] Device={device_id}, "
-                        f"Vehicle={vehicle_id}, "
-                        f"Type={device_type}"
-                    )
-                    continue
-
-                solution.device_assignments.append(
-                    DeviceAssignment(
-                        device_id=device_id,
-                        vehicle_id=vehicle_id
-                    )
-                )
-
-                assigned_device_ids.add(device_id)
-                assigned_devices_by_vehicle[vehicle_id].append(
-                    device_id
-                )
-
-                allocated += 1
-
-            print(
-                f"[STEP 6 DIAGNOSIS] {incident_id} | {device_type} | "
-                f"Required={required_quantity} | "
-                f"Allocated={allocated} | "
-                f"Capacity rejections={capacity_rejections} | "
-                f"Already assigned skips={already_assigned_skips}"
-            )
-            print(
-                f"[STEP 6] Incident={incident_id}, "
-                f"Type={device_type}, "
-                f"Successfully allocated={allocated}/{required_quantity}"
-            )
-
-    # TEMPORARY DIAGNOSTIC: fulfilment after Step 6
-    print("\nDEVICE FULFILMENT AFTER STEP 6")
-
-    for incident_id in incident_ids:
-
-        counts = defaultdict(int)
-
-        for vehicle_assignment in solution.vehicle_assignments:
-
-            if vehicle_assignment.incident_id != incident_id:
-                continue
-
-            for device_assignment in solution.device_assignments:
-
-                if device_assignment.vehicle_id != vehicle_assignment.vehicle_id:
-                    continue
-
-                device_type = device_by_id[
-                    device_assignment.device_id
-                ]["device_type"]
-
-                if device_type.lower() != "radio":
-                    counts[device_type] += 1
-
-        print(incident_id, dict(counts))
+    print(
+        "[GDEA] Total non-Radio devices allocated:",
+        sum(final_counts.values())
+    )
 
     # --------------------------------------------------
     # STEP 7: DEPLOY ADDITIONAL VEHICLES WHEN NEEDED
