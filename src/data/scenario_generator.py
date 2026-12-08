@@ -58,7 +58,8 @@ def generate_scenario(
     num_storages=2,
     num_vehicles=3,
     seed=42,
-    num_devices=None
+    num_devices=None,
+    device_quantities=None
 ):
     """
     Generate a synthetic disaster-response planning scenario.
@@ -73,6 +74,8 @@ def generate_scenario(
     """
 
     rng = random.Random(seed)
+    if num_storages <= 0:
+        raise ValueError("num_storages must be greater than zero.")
 
     # --------------------------------------------------
     # STEP A: Generate incident requirements
@@ -124,7 +127,43 @@ def generate_scenario(
 
     # Preserve the original generation behaviour
     # when no exact device count is provided.
-    if num_devices is None:
+        # Use exact device quantities when explicitly provided.
+    if device_quantities is not None:
+        device_quantities_input = device_quantities
+
+        if num_devices is not None:
+            raise ValueError(
+                "Provide either num_devices or device_quantities, not both."
+            )
+
+        unknown_types = (
+            set(device_quantities.keys()) - set(DEVICE_CATALOG.keys())
+        )
+
+        if unknown_types:
+            raise ValueError(
+                f"Unknown device types: {unknown_types}"
+            )
+
+        device_quantities = {}
+
+        for device_type in DEVICE_CATALOG:
+
+            quantity = device_quantities_input.get(device_type, 0)
+
+            if (
+                isinstance(quantity, bool)
+                or not isinstance(quantity, int)
+                or quantity < 0
+            ):
+                raise ValueError(
+                    f"Invalid quantity for {device_type}: {quantity}"
+                )
+
+            device_quantities[device_type] = quantity
+
+    # Preserve the original generation behaviour.
+    elif num_devices is None:
 
         device_quantities = {
             device_type: required_quantity + rng.randint(1, 2)
@@ -145,11 +184,8 @@ def generate_scenario(
                 f"incident requirements total {minimum_required}."
             )
 
-        # Start with enough devices to meet all requirements.
-                # Start with enough devices to meet all incident requirements.
         device_quantities = dict(total_required_devices)
 
-        # Every potentially deployed vehicle needs a Radio.
         additional_radios = max(
             0,
             num_vehicles - device_quantities["Radio"]
@@ -166,7 +202,6 @@ def generate_scenario(
         device_quantities["Radio"] += additional_radios
         remaining_devices -= additional_radios
 
-        # Distribute the remaining devices randomly.
         for _ in range(remaining_devices):
             selected_type = rng.choice(list(DEVICE_CATALOG.keys()))
             device_quantities[selected_type] += 1

@@ -1,0 +1,125 @@
+{
+    "scenario_id": "Shortage_Scenario_331",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 62.24,
+            "y": 93.46,
+            "z": 6.72,
+            "required_devices": {
+                "MedicalKit": 1,
+                "Pump": 2,
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Rescue",
+            "severity": 4
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 54.13,
+            "y": 82.38,
+            "z": 4.6,
+            "required_devices": {
+                "EmergencyRaft": 2,
+                "Pump": 2,
+                "Radio": 2
+            },
+            "incident_category": "Fire",
+            "severity": 3
+        },
+        {
+            "incident_id": "Incident_3",
+            "x": 64.28,
+            "y": 44.49,
+            "z": 13.03,
+            "required_devices": {
+                "Radio": 2,
+                "Pump": 1,
+                "EmergencyRaft": 1
+            },
+            "incident_category": "Rescue",
+            "severity": 5
+        },
+        {
+            "incident_id": "Incident_4",
+            "x": 3.46,
+            "y": 68.15,
+            "z": 0.73,
+            "required_devices": {
+                "Radio": 2,
+                "Pump": 1,
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Medical",
+            "severity": 3
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "Device_1",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        },
+        {
+            "device_id": "Device_2",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_3",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        }
+    ],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 27.41,
+            "y": 96.85,
+            "z": 3.44,
+            "device_ids": [
+                "Device_1",
+                "Device_2",
+                "Device_3"
+            ]
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 50.08,
+            "y": 14.64,
+            "z": 4.18,
+            "loading_length": 200.0,
+            "loading_width": 100.0,
+            "loading_height": 200.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 24.23,
+            "y": 75.94,
+            "z": 16.6,
+            "loading_length": 250.0,
+            "loading_width": 150.0,
+            "loading_height": 100.0
+        },
+        {
+            "vehicle_id": "Vehicle_3",
+            "x": 52.44,
+            "y": 68.1,
+            "z": 4.02,
+            "loading_length": 200.0,
+            "loading_width": 150.0,
+            "loading_height": 200.0
+        }
+    ]
+}

@@ -1,0 +1,300 @@
+/mnt/c/Users/Dheeraj Lellala/GNN_Planning_Project/.venv_linux/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+LOADING TRAINED GNN
+=================================================================
+Checkpoint epoch: 22
+Validation loss: 1.8305805921554565
+Normalizer reconstructed successfully.
+
+=================================================================
+COMPARISON: SCENARIO 65
+=================================================================
+
+[GDEA] Starting global incident-coverage allocation
+[GDEA COVERAGE] Incident=Incident_2 | Device=Device_49 | Type=EmergencyRaft | Vehicle=Vehicle_7
+[GDEA COVERAGE] Incident=Incident_6 | Device=Device_54 | Type=EmergencyRaft | Vehicle=Vehicle_4
+[GDEA COVERAGE] Incident=Incident_7 | Device=Device_34 | Type=MedicalKit | Vehicle=Vehicle_8
+[GDEA COVERAGE] Incident=Incident_5 | Device=Device_39 | Type=MedicalKit | Vehicle=Vehicle_2
+[GDEA COVERAGE] Incident=Incident_1 | Device=Device_44 | Type=MedicalKit | Vehicle=Vehicle_1
+[GDEA COVERAGE] Incident=Incident_8 | Device=Device_35 | Type=MedicalKit | Vehicle=Vehicle_5
+
+[GDEA] Starting global equipment-fulfilment allocation
+[GDEA FULFILMENT] Incident=Incident_8 | Device=Device_4 | Type=Pump | Vehicle=Vehicle_5 | Cost=30.0
+[GDEA FULFILMENT] Incident=Incident_7 | Device=Device_32 | Type=MedicalKit | Vehicle=Vehicle_8 | Cost=15.0
+
+[GDEA] DEVICE FULFILMENT AFTER GLOBAL ALLOCATION
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 1}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 1}
+[GDEA] Total non-Radio devices allocated: 8
+
+DEVICE FULFILMENT BEFORE STEP 8
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 2}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 2}
+
+ADDITIONAL VEHICLE ALLOCATION
+Total vehicles deployed: 8
+Total devices assigned: 18
+[TRIPLE CYCLE] No improving move in pass 1.
+[TRIPLE CYCLE SUMMARY] Accepted moves=0 | Final objective=705.74
+[LOOKAHEAD] Scenario 65 | Trial 0 | Valid=True | Objective=705.74
+
+[GDEA] Starting global incident-coverage allocation
+[GDEA COVERAGE] Incident=Incident_2 | Device=Device_49 | Type=EmergencyRaft | Vehicle=Vehicle_2
+[GDEA COVERAGE] Incident=Incident_6 | Device=Device_54 | Type=EmergencyRaft | Vehicle=Vehicle_8
+[GDEA COVERAGE] Incident=Incident_5 | Device=Device_35 | Type=MedicalKit | Vehicle=Vehicle_6
+[GDEA COVERAGE] Incident=Incident_7 | Device=Device_34 | Type=MedicalKit | Vehicle=Vehicle_7
+[GDEA COVERAGE] Incident=Incident_1 | Device=Device_39 | Type=MedicalKit | Vehicle=Vehicle_1
+[GDEA COVERAGE] Incident=Incident_8 | Device=Device_44 | Type=MedicalKit | Vehicle=Vehicle_5
+
+[GDEA] Starting global equipment-fulfilment allocation
+[GDEA FULFILMENT] Incident=Incident_8 | Device=Device_4 | Type=Pump | Vehicle=Vehicle_5 | Cost=30.0
+[GDEA FULFILMENT] Incident=Incident_7 | Device=Device_40 | Type=MedicalKit | Vehicle=Vehicle_7 | Cost=15.0
+
+[GDEA] DEVICE FULFILMENT AFTER GLOBAL ALLOCATION
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 1}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 1}
+[GDEA] Total non-Radio devices allocated: 8
+
+DEVICE FULFILMENT BEFORE STEP 8
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 2}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 2}
+
+ADDITIONAL VEHICLE ALLOCATION
+Total vehicles deployed: 8
+Total devices assigned: 18
+[TRIPLE CYCLE] Pass 1 | Move=PAIR: Vehicle_8 <-> Vehicle_4 | Incidents=6 | Devices=10 | Objective=694.76
+[TRIPLE CYCLE] No improving move in pass 2.
+[TRIPLE CYCLE SUMMARY] Accepted moves=1 | Final objective=694.76
+[LOOKAHEAD] Scenario 65 | Trial 1 | Valid=True | Objective=694.76
+
+[GDEA] Starting global incident-coverage allocation
+[GDEA COVERAGE] Incident=Incident_2 | Device=Device_49 | Type=EmergencyRaft | Vehicle=Vehicle_7
+[GDEA COVERAGE] Incident=Incident_6 | Device=Device_54 | Type=EmergencyRaft | Vehicle=Vehicle_4
+[GDEA COVERAGE] Incident=Incident_5 | Device=Device_34 | Type=MedicalKit | Vehicle=Vehicle_5
+[GDEA COVERAGE] Incident=Incident_7 | Device=Device_39 | Type=MedicalKit | Vehicle=Vehicle_8
+[GDEA COVERAGE] Incident=Incident_1 | Device=Device_44 | Type=MedicalKit | Vehicle=Vehicle_1
+[GDEA COVERAGE] Incident=Incident_8 | Device=Device_32 | Type=MedicalKit | Vehicle=Vehicle_2
+
+[GDEA] Starting global equipment-fulfilment allocation
+[GDEA FULFILMENT] Incident=Incident_8 | Device=Device_4 | Type=Pump | Vehicle=Vehicle_2 | Cost=30.0
+[GDEA FULFILMENT] Incident=Incident_7 | Device=Device_37 | Type=MedicalKit | Vehicle=Vehicle_8 | Cost=15.0
+
+[GDEA] DEVICE FULFILMENT AFTER GLOBAL ALLOCATION
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 1}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 1}
+[GDEA] Total non-Radio devices allocated: 8
+
+DEVICE FULFILMENT BEFORE STEP 8
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 2}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 2}
+
+ADDITIONAL VEHICLE ALLOCATION
+Total vehicles deployed: 8
+Total devices assigned: 18
+[TRIPLE CYCLE] No improving move in pass 1.
+[TRIPLE CYCLE SUMMARY] Accepted moves=0 | Final objective=717.45
+[LOOKAHEAD] Scenario 65 | Trial 2 | Valid=True | Objective=717.45
+
+[GDEA] Starting global incident-coverage allocation
+[GDEA COVERAGE] Incident=Incident_2 | Device=Device_49 | Type=EmergencyRaft | Vehicle=Vehicle_7
+[GDEA COVERAGE] Incident=Incident_6 | Device=Device_54 | Type=EmergencyRaft | Vehicle=Vehicle_4
+[GDEA COVERAGE] Incident=Incident_7 | Device=Device_34 | Type=MedicalKit | Vehicle=Vehicle_8
+[GDEA COVERAGE] Incident=Incident_1 | Device=Device_39 | Type=MedicalKit | Vehicle=Vehicle_2
+[GDEA COVERAGE] Incident=Incident_5 | Device=Device_44 | Type=MedicalKit | Vehicle=Vehicle_1
+[GDEA COVERAGE] Incident=Incident_8 | Device=Device_35 | Type=MedicalKit | Vehicle=Vehicle_5
+
+[GDEA] Starting global equipment-fulfilment allocation
+[GDEA FULFILMENT] Incident=Incident_8 | Device=Device_4 | Type=Pump | Vehicle=Vehicle_5 | Cost=30.0
+[GDEA FULFILMENT] Incident=Incident_7 | Device=Device_32 | Type=MedicalKit | Vehicle=Vehicle_8 | Cost=15.0
+
+[GDEA] DEVICE FULFILMENT AFTER GLOBAL ALLOCATION
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 1}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 1}
+[GDEA] Total non-Radio devices allocated: 8
+
+DEVICE FULFILMENT BEFORE STEP 8
+Incident_1 {'MedicalKit': 1}
+Incident_2 {'EmergencyRaft': 2}
+Incident_3 {}
+Incident_4 {}
+Incident_5 {'MedicalKit': 1}
+Incident_6 {'EmergencyRaft': 1}
+Incident_7 {'MedicalKit': 2}
+Incident_8 {'MedicalKit': 1, 'Pump': 2}
+
+ADDITIONAL VEHICLE ALLOCATION
+Total vehicles deployed: 8
+Total devices assigned: 18
+[TRIPLE CYCLE] Pass 1 | Move=PAIR: Vehicle_2 <-> Vehicle_1 | Incidents=6 | Devices=10 | Objective=705.74
+[TRIPLE CYCLE] No improving move in pass 2.
+[TRIPLE CYCLE SUMMARY] Accepted moves=1 | Final objective=705.74
+[LOOKAHEAD] Scenario 65 | Trial 3 | Valid=True | Objective=705.74
+[LOOKAHEAD SELECTED] Scenario 65 | Trial 1 | Objective=694.76
+
+CP-SAT VEHICLE ASSIGNMENTS
+Vehicle_1 -> Incident_2
+Vehicle_2 -> Incident_8
+Vehicle_3 -> Incident_1
+Vehicle_4 -> Incident_6
+Vehicle_5 -> Incident_8
+Vehicle_6 -> Incident_5
+Vehicle_7 -> Incident_2
+Vehicle_8 -> Incident_7
+
+GNN VEHICLE ASSIGNMENTS
+Vehicle_1 -> Incident_1
+Vehicle_2 -> Incident_2
+Vehicle_6 -> Incident_5
+Vehicle_8 -> Incident_2
+Vehicle_7 -> Incident_7
+Vehicle_5 -> Incident_8
+Vehicle_4 -> Incident_6
+Vehicle_3 -> Incident_8
+
+CP-SAT DEVICE ASSIGNMENTS
+Device_4 -> Vehicle_2
+Device_6 -> Vehicle_5
+Device_13 -> Vehicle_4
+Device_16 -> Vehicle_8
+Device_17 -> Vehicle_1
+Device_20 -> Vehicle_5
+Device_24 -> Vehicle_3
+Device_26 -> Vehicle_6
+Device_29 -> Vehicle_7
+Device_30 -> Vehicle_2
+Device_31 -> Vehicle_3
+Device_38 -> Vehicle_2
+Device_40 -> Vehicle_6
+Device_46 -> Vehicle_8
+Device_47 -> Vehicle_8
+Device_56 -> Vehicle_4
+Device_57 -> Vehicle_7
+Device_59 -> Vehicle_1
+
+GNN DEVICE ASSIGNMENTS
+Device_10 -> Vehicle_7
+Device_9 -> Vehicle_5
+Device_15 -> Vehicle_6
+Device_14 -> Vehicle_1
+Device_19 -> Vehicle_8
+Device_24 -> Vehicle_2
+Device_49 -> Vehicle_2
+Device_54 -> Vehicle_8
+Device_35 -> Vehicle_6
+Device_34 -> Vehicle_7
+Device_39 -> Vehicle_1
+Device_44 -> Vehicle_5
+Device_4 -> Vehicle_5
+Device_40 -> Vehicle_7
+Device_8 -> Vehicle_4
+Device_59 -> Vehicle_4
+Device_11 -> Vehicle_3
+Device_2 -> Vehicle_3
+
+VEHICLE DISTANCES - CP-SAT
+Vehicle_1 : 40.46
+Vehicle_2 : 17.38
+Vehicle_3 : 54.71
+Vehicle_4 : 64.59
+Vehicle_5 : 20.1
+Vehicle_6 : 72.95
+Vehicle_7 : 11.06
+Vehicle_8 : 19.79
+
+VEHICLE DISTANCES - GNN
+Vehicle_1 : 20.22
+Vehicle_2 : 32.06
+Vehicle_6 : 72.95
+Vehicle_8 : 27.35
+Vehicle_7 : 17.46
+Vehicle_5 : 20.1
+Vehicle_4 : 64.59
+Vehicle_3 : 90.03
+
+METRIC COMPARISON
+-----------------------------------------------------------------
+Metric                                 CP-SAT            GNN
+-----------------------------------------------------------------
+Incidents served                          6/8            6/8
+Coverage (%)                            75.00          75.00
+Devices fulfilled                       10/11          10/11
+Fulfilment (%)                          90.91          90.91
+Travel distance                        301.03         344.76
+Operating cost                         350.00         350.00
+Combined objective                     651.03         694.76
+Hard constraints                         True           True
+
+GNN objective gap: 6.72%
+CP-SAT solution valid: True
+GNN solution valid: True
+
+=================================================================
+FINAL SUMMARY
+=================================================================
+
+Scenario 65
+CP-SAT objective: 651.03
+GNN objective: 694.76
+CP-SAT fulfilled: 10/11
+GNN fulfilled: 10/11
+
+=================================================================
+UNSEEN TEST AGGREGATE SUMMARY (1 scenarios)
+=================================================================
+Valid GNN solutions: 1/1
+Average incident coverage: 75.00%
+Average device fulfilment: 90.91%
+Average travel distance: 344.76
+Average operating cost: 350.00
+Comparable scenarios: 1/1
+Average objective gap (comparable scenarios): 6.72%
+Mean absolute objective gap: 6.72%
+Objective matches: 0/1
+
+COMPARISON COMPLETED
+real 78.12
+user 8.55
+sys 8.33

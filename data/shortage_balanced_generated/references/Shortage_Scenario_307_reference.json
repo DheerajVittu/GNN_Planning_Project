@@ -1,0 +1,216 @@
+{
+    "scenario_id": "Shortage_Scenario_307",
+    "scenario_file": "data/shortage_balanced_generated/scenarios/Shortage_Scenario_307.json",
+    "seed": 307,
+    "shortage_level": "no_shortage",
+    "available_inventory": {
+        "Pump": 4,
+        "Radio": 5,
+        "MedicalKit": 4,
+        "EmergencyRaft": 6
+    },
+    "reference_solution": {
+        "solution_id": "CP_SAT_Shortage_Scenario_307",
+        "scenario_id": "Shortage_Scenario_307",
+        "device_assignments": [
+            {
+                "device_id": "Device_1",
+                "vehicle_id": "Vehicle_4"
+            },
+            {
+                "device_id": "Device_4",
+                "vehicle_id": "Vehicle_1"
+            },
+            {
+                "device_id": "Device_5",
+                "vehicle_id": "Vehicle_2"
+            },
+            {
+                "device_id": "Device_6",
+                "vehicle_id": "Vehicle_3"
+            },
+            {
+                "device_id": "Device_7",
+                "vehicle_id": "Vehicle_4"
+            },
+            {
+                "device_id": "Device_9",
+                "vehicle_id": "Vehicle_1"
+            },
+            {
+                "device_id": "Device_11",
+                "vehicle_id": "Vehicle_2"
+            },
+            {
+                "device_id": "Device_12",
+                "vehicle_id": "Vehicle_2"
+            },
+            {
+                "device_id": "Device_13",
+                "vehicle_id": "Vehicle_3"
+            },
+            {
+                "device_id": "Device_19",
+                "vehicle_id": "Vehicle_2"
+            }
+        ],
+        "vehicle_assignments": [
+            {
+                "vehicle_id": "Vehicle_1",
+                "incident_id": "Incident_2"
+            },
+            {
+                "vehicle_id": "Vehicle_2",
+                "incident_id": "Incident_1"
+            },
+            {
+                "vehicle_id": "Vehicle_3",
+                "incident_id": "Incident_3"
+            },
+            {
+                "vehicle_id": "Vehicle_4",
+                "incident_id": "Incident_4"
+            }
+        ]
+    },
+    "validation": {
+        "valid": true,
+        "hard_constraints_passed": true,
+        "checks": {
+            "assignment_references": {
+                "passed": true,
+                "violations": []
+            },
+            "individual_device_fit": {
+                "passed": true,
+                "violations": []
+            },
+            "combined_loading_dimensions": {
+                "passed": true,
+                "violations": []
+            },
+            "radio_per_deployed_vehicle": {
+                "passed": true,
+                "violations": []
+            },
+            "device_assigned_once": {
+                "passed": true,
+                "violations": []
+            },
+            "vehicle_serves_one_incident": {
+                "passed": true,
+                "violations": []
+            },
+            "storage_stock_availability": {
+                "passed": true,
+                "violations": []
+            },
+            "incident_demand_matching": {
+                "passed": true,
+                "violations": []
+            }
+        },
+        "violations": [],
+        "demand_summary": {
+            "Incident_1": {
+                "required": {
+                    "MedicalKit": 2,
+                    "EmergencyRaft": 2,
+                    "Radio": 2
+                },
+                "assigned": {
+                    "MedicalKit": 2,
+                    "EmergencyRaft": 1
+                },
+                "fulfilled": {
+                    "MedicalKit": 2,
+                    "EmergencyRaft": 1,
+                    "Radio": 0
+                },
+                "total_required_excluding_radio": 4,
+                "total_fulfilled_excluding_radio": 3,
+                "unmet_excluding_radio": 1,
+                "fulfillment_percentage": 75.0
+            },
+            "Incident_2": {
+                "required": {
+                    "Pump": 2,
+                    "EmergencyRaft": 2
+                },
+                "assigned": {
+                    "Pump": 1
+                },
+                "fulfilled": {
+                    "Pump": 1,
+                    "EmergencyRaft": 0
+                },
+                "total_required_excluding_radio": 4,
+                "total_fulfilled_excluding_radio": 1,
+                "unmet_excluding_radio": 3,
+                "fulfillment_percentage": 25.0
+            },
+            "Incident_3": {
+                "required": {
+                    "Radio": 1,
+                    "MedicalKit": 1
+                },
+                "assigned": {
+                    "MedicalKit": 1
+                },
+                "fulfilled": {
+                    "Radio": 0,
+                    "MedicalKit": 1
+                },
+                "total_required_excluding_radio": 1,
+                "total_fulfilled_excluding_radio": 1,
+                "unmet_excluding_radio": 0,
+                "fulfillment_percentage": 100.0
+            },
+            "Incident_4": {
+                "required": {
+                    "Pump": 1,
+                    "EmergencyRaft": 2
+                },
+                "assigned": {
+                    "Pump": 1
+                },
+                "fulfilled": {
+                    "Pump": 1,
+                    "EmergencyRaft": 0
+                },
+                "total_required_excluding_radio": 3,
+                "total_fulfilled_excluding_radio": 1,
+                "unmet_excluding_radio": 2,
+                "fulfillment_percentage": 33.33
+            }
+        },
+        "overall_coverage": {
+            "total_incidents": 4,
+            "incidents_receiving_devices": 4,
+            "incidents_without_devices": 0,
+            "incident_coverage_percentage": 100.0,
+            "total_required_excluding_radio": 12,
+            "total_fulfilled_excluding_radio": 6,
+            "total_unmet_excluding_radio": 6,
+            "overall_fulfillment_percentage": 50.0
+        }
+    },
+    "objective": {
+        "total_distance": 192.95196185250836,
+        "total_hourly_operating_cost": 190.0,
+        "distance_weight": 1.0,
+        "operating_cost_weight": 1.0,
+        "weighted_distance": 192.95196185250836,
+        "weighted_operating_cost": 190.0,
+        "total_objective": 382.95196185250836,
+        "vehicle_distances": {
+            "Vehicle_1": 72.1267398403671,
+            "Vehicle_2": 71.62814041980987,
+            "Vehicle_3": 31.183625510835007,
+            "Vehicle_4": 18.013456081496415
+        },
+        "deployed_device_count": 10
+    },
+    "maximum_coverage": 4,
+    "maximum_fulfilled": 6
+}

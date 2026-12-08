@@ -1,0 +1,84 @@
+{
+    "scenario_id": "Shortage_Scenario_339",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 3.5,
+            "y": 63.03,
+            "z": 18.38,
+            "required_devices": {
+                "Radio": 2
+            },
+            "incident_category": "Medical",
+            "severity": 4
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 91.02,
+            "y": 38.36,
+            "z": 3.12,
+            "required_devices": {
+                "EmergencyRaft": 1
+            },
+            "incident_category": "Medical",
+            "severity": 3
+        },
+        {
+            "incident_id": "Incident_3",
+            "x": 63.8,
+            "y": 92.73,
+            "z": 19.67,
+            "required_devices": {
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Fire",
+            "severity": 2
+        }
+    ],
+    "devices": [],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 39.4,
+            "y": 10.73,
+            "z": 5.65,
+            "device_ids": []
+        },
+        {
+            "storage_id": "Storage_2",
+            "x": 61.7,
+            "y": 98.08,
+            "z": 14.11,
+            "device_ids": []
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 56.88,
+            "y": 66.88,
+            "z": 7.17,
+            "loading_length": 200.0,
+            "loading_width": 100.0,
+            "loading_height": 200.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 68.88,
+            "y": 19.87,
+            "z": 8.16,
+            "loading_length": 300.0,
+            "loading_width": 150.0,
+            "loading_height": 150.0
+        },
+        {
+            "vehicle_id": "Vehicle_3",
+            "x": 33.92,
+            "y": 81.9,
+            "z": 4.77,
+            "loading_length": 300.0,
+            "loading_width": 100.0,
+            "loading_height": 100.0
+        }
+    ]
+}

@@ -1,0 +1,162 @@
+{
+    "scenario_id": "Shortage_Scenario_100",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 95.17,
+            "y": 17.47,
+            "z": 7.86,
+            "required_devices": {
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Medical",
+            "severity": 4
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 4.79,
+            "y": 93.3,
+            "z": 18.94,
+            "required_devices": {
+                "Pump": 1,
+                "MedicalKit": 2,
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Medical",
+            "severity": 2
+        },
+        {
+            "incident_id": "Incident_3",
+            "x": 89.29,
+            "y": 37.01,
+            "z": 8.19,
+            "required_devices": {
+                "Radio": 1,
+                "Pump": 1
+            },
+            "incident_category": "Fire",
+            "severity": 4
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "Device_1",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_2",
+            "device_type": "MedicalKit",
+            "operating_cost": 15.0,
+            "length": 40.0,
+            "width": 30.0,
+            "height": 20.0
+        },
+        {
+            "device_id": "Device_3",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_4",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_5",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_6",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        }
+    ],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 95.61,
+            "y": 55.54,
+            "z": 18.02,
+            "device_ids": [
+                "Device_1",
+                "Device_3",
+                "Device_5"
+            ]
+        },
+        {
+            "storage_id": "Storage_2",
+            "x": 81.8,
+            "y": 16.04,
+            "z": 12.97,
+            "device_ids": [
+                "Device_2",
+                "Device_4",
+                "Device_6"
+            ]
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 12.41,
+            "y": 0.56,
+            "z": 7.91,
+            "loading_length": 300.0,
+            "loading_width": 100.0,
+            "loading_height": 100.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 16.7,
+            "y": 2.61,
+            "z": 13.31,
+            "loading_length": 250.0,
+            "loading_width": 200.0,
+            "loading_height": 150.0
+        },
+        {
+            "vehicle_id": "Vehicle_3",
+            "x": 12.66,
+            "y": 55.4,
+            "z": 19.37,
+            "loading_length": 300.0,
+            "loading_width": 100.0,
+            "loading_height": 200.0
+        },
+        {
+            "vehicle_id": "Vehicle_4",
+            "x": 61.88,
+            "y": 92.85,
+            "z": 14.28,
+            "loading_length": 300.0,
+            "loading_width": 200.0,
+            "loading_height": 150.0
+        },
+        {
+            "vehicle_id": "Vehicle_5",
+            "x": 52.82,
+            "y": 34.33,
+            "z": 17.08,
+            "loading_length": 250.0,
+            "loading_width": 150.0,
+            "loading_height": 150.0
+        }
+    ]
+}

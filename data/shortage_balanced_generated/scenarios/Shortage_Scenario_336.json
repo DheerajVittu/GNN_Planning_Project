@@ -1,0 +1,68 @@
+{
+    "scenario_id": "Shortage_Scenario_336",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 54.12,
+            "y": 82.8,
+            "z": 14.81,
+            "required_devices": {
+                "Radio": 1
+            },
+            "incident_category": "Fire",
+            "severity": 4
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 49.78,
+            "y": 57.05,
+            "z": 6.09,
+            "required_devices": {
+                "Pump": 1,
+                "Radio": 2,
+                "MedicalKit": 1
+            },
+            "incident_category": "Medical",
+            "severity": 3
+        }
+    ],
+    "devices": [],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 86.36,
+            "y": 27.25,
+            "z": 11.93,
+            "device_ids": []
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 7.04,
+            "y": 91.82,
+            "z": 4.35,
+            "loading_length": 200.0,
+            "loading_width": 150.0,
+            "loading_height": 150.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 49.58,
+            "y": 36.54,
+            "z": 7.87,
+            "loading_length": 300.0,
+            "loading_width": 200.0,
+            "loading_height": 100.0
+        },
+        {
+            "vehicle_id": "Vehicle_3",
+            "x": 44.76,
+            "y": 19.74,
+            "z": 16.05,
+            "loading_length": 250.0,
+            "loading_width": 200.0,
+            "loading_height": 200.0
+        }
+    ]
+}

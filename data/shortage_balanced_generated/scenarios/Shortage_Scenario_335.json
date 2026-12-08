@@ -1,0 +1,87 @@
+{
+    "scenario_id": "Shortage_Scenario_335",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 53.51,
+            "y": 87.19,
+            "z": 15.15,
+            "required_devices": {
+                "Pump": 2
+            },
+            "incident_category": "Flood",
+            "severity": 2
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 85.36,
+            "y": 33.91,
+            "z": 0.51,
+            "required_devices": {
+                "EmergencyRaft": 2,
+                "MedicalKit": 2
+            },
+            "incident_category": "Fire",
+            "severity": 3
+        },
+        {
+            "incident_id": "Incident_3",
+            "x": 17.14,
+            "y": 45.25,
+            "z": 5.48,
+            "required_devices": {
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Flood",
+            "severity": 1
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "Device_1",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        }
+    ],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 44.3,
+            "y": 28.15,
+            "z": 14.7,
+            "device_ids": [
+                "Device_1"
+            ]
+        },
+        {
+            "storage_id": "Storage_2",
+            "x": 77.51,
+            "y": 69.17,
+            "z": 16.49,
+            "device_ids": []
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 1.03,
+            "y": 66.39,
+            "z": 8.45,
+            "loading_length": 300.0,
+            "loading_width": 150.0,
+            "loading_height": 200.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 49.08,
+            "y": 24.51,
+            "z": 10.57,
+            "loading_length": 250.0,
+            "loading_width": 100.0,
+            "loading_height": 150.0
+        }
+    ]
+}

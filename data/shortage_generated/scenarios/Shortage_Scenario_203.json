@@ -1,0 +1,103 @@
+{
+    "scenario_id": "Shortage_Scenario_203",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 60.05,
+            "y": 21.26,
+            "z": 15.59,
+            "required_devices": {
+                "Pump": 2
+            },
+            "incident_category": "Medical",
+            "severity": 5
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 34.41,
+            "y": 9.59,
+            "z": 17.96,
+            "required_devices": {
+                "Pump": 1
+            },
+            "incident_category": "Flood",
+            "severity": 1
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "Device_1",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_2",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_3",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_4",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        }
+    ],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 55.68,
+            "y": 99.13,
+            "z": 7.01,
+            "device_ids": [
+                "Device_1",
+                "Device_3"
+            ]
+        },
+        {
+            "storage_id": "Storage_2",
+            "x": 26.14,
+            "y": 38.24,
+            "z": 4.04,
+            "device_ids": [
+                "Device_2",
+                "Device_4"
+            ]
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 74.99,
+            "y": 29.81,
+            "z": 1.46,
+            "loading_length": 300.0,
+            "loading_width": 150.0,
+            "loading_height": 150.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 60.97,
+            "y": 11.86,
+            "z": 18.23,
+            "loading_length": 250.0,
+            "loading_width": 200.0,
+            "loading_height": 100.0
+        }
+    ]
+}

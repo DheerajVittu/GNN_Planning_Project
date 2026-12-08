@@ -1,0 +1,139 @@
+{
+    "scenario_id": "Shortage_Scenario_316",
+    "scenario_file": "data/shortage_balanced_generated/scenarios/Shortage_Scenario_316.json",
+    "seed": 316,
+    "shortage_level": "mild",
+    "available_inventory": {
+        "Pump": 2,
+        "Radio": 2,
+        "MedicalKit": 0,
+        "EmergencyRaft": 0
+    },
+    "reference_solution": {
+        "solution_id": "CP_SAT_Shortage_Scenario_316",
+        "scenario_id": "Shortage_Scenario_316",
+        "device_assignments": [
+            {
+                "device_id": "Device_1",
+                "vehicle_id": "Vehicle_2"
+            },
+            {
+                "device_id": "Device_2",
+                "vehicle_id": "Vehicle_1"
+            },
+            {
+                "device_id": "Device_3",
+                "vehicle_id": "Vehicle_1"
+            },
+            {
+                "device_id": "Device_4",
+                "vehicle_id": "Vehicle_2"
+            }
+        ],
+        "vehicle_assignments": [
+            {
+                "vehicle_id": "Vehicle_1",
+                "incident_id": "Incident_1"
+            },
+            {
+                "vehicle_id": "Vehicle_2",
+                "incident_id": "Incident_1"
+            }
+        ]
+    },
+    "validation": {
+        "valid": true,
+        "hard_constraints_passed": true,
+        "checks": {
+            "assignment_references": {
+                "passed": true,
+                "violations": []
+            },
+            "individual_device_fit": {
+                "passed": true,
+                "violations": []
+            },
+            "combined_loading_dimensions": {
+                "passed": true,
+                "violations": []
+            },
+            "radio_per_deployed_vehicle": {
+                "passed": true,
+                "violations": []
+            },
+            "device_assigned_once": {
+                "passed": true,
+                "violations": []
+            },
+            "vehicle_serves_one_incident": {
+                "passed": true,
+                "violations": []
+            },
+            "storage_stock_availability": {
+                "passed": true,
+                "violations": []
+            },
+            "incident_demand_matching": {
+                "passed": true,
+                "violations": []
+            }
+        },
+        "violations": [],
+        "demand_summary": {
+            "Incident_1": {
+                "required": {
+                    "Pump": 2
+                },
+                "assigned": {
+                    "Pump": 2
+                },
+                "fulfilled": {
+                    "Pump": 2
+                },
+                "total_required_excluding_radio": 2,
+                "total_fulfilled_excluding_radio": 2,
+                "unmet_excluding_radio": 0,
+                "fulfillment_percentage": 100.0
+            },
+            "Incident_2": {
+                "required": {
+                    "EmergencyRaft": 1
+                },
+                "assigned": {},
+                "fulfilled": {
+                    "EmergencyRaft": 0
+                },
+                "total_required_excluding_radio": 1,
+                "total_fulfilled_excluding_radio": 0,
+                "unmet_excluding_radio": 1,
+                "fulfillment_percentage": 0.0
+            }
+        },
+        "overall_coverage": {
+            "total_incidents": 2,
+            "incidents_receiving_devices": 1,
+            "incidents_without_devices": 1,
+            "incident_coverage_percentage": 50.0,
+            "total_required_excluding_radio": 3,
+            "total_fulfilled_excluding_radio": 2,
+            "total_unmet_excluding_radio": 1,
+            "overall_fulfillment_percentage": 66.67
+        }
+    },
+    "objective": {
+        "total_distance": 145.2356577332477,
+        "total_hourly_operating_cost": 80.0,
+        "distance_weight": 1.0,
+        "operating_cost_weight": 1.0,
+        "weighted_distance": 145.2356577332477,
+        "weighted_operating_cost": 80.0,
+        "total_objective": 225.2356577332477,
+        "vehicle_distances": {
+            "Vehicle_1": 52.23282014212903,
+            "Vehicle_2": 93.00283759111868
+        },
+        "deployed_device_count": 4
+    },
+    "maximum_coverage": 1,
+    "maximum_fulfilled": 2
+}

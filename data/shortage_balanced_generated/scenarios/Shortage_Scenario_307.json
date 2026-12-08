@@ -1,0 +1,291 @@
+{
+    "scenario_id": "Shortage_Scenario_307",
+    "incidents": [
+        {
+            "incident_id": "Incident_1",
+            "x": 1.98,
+            "y": 38.78,
+            "z": 12.52,
+            "required_devices": {
+                "MedicalKit": 2,
+                "EmergencyRaft": 2,
+                "Radio": 2
+            },
+            "incident_category": "Fire",
+            "severity": 5
+        },
+        {
+            "incident_id": "Incident_2",
+            "x": 82.88,
+            "y": 91.02,
+            "z": 14.18,
+            "required_devices": {
+                "Pump": 2,
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Flood",
+            "severity": 2
+        },
+        {
+            "incident_id": "Incident_3",
+            "x": 39.61,
+            "y": 50.92,
+            "z": 16.86,
+            "required_devices": {
+                "Radio": 1,
+                "MedicalKit": 1
+            },
+            "incident_category": "Medical",
+            "severity": 4
+        },
+        {
+            "incident_id": "Incident_4",
+            "x": 2.89,
+            "y": 78.3,
+            "z": 15.21,
+            "required_devices": {
+                "Pump": 1,
+                "EmergencyRaft": 2
+            },
+            "incident_category": "Rescue",
+            "severity": 2
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "Device_1",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_2",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_3",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_4",
+            "device_type": "Pump",
+            "operating_cost": 30.0,
+            "length": 150.0,
+            "width": 50.0,
+            "height": 60.0
+        },
+        {
+            "device_id": "Device_5",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        },
+        {
+            "device_id": "Device_6",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        },
+        {
+            "device_id": "Device_7",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        },
+        {
+            "device_id": "Device_8",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        },
+        {
+            "device_id": "Device_9",
+            "device_type": "Radio",
+            "operating_cost": 10.0,
+            "length": 20.0,
+            "width": 10.0,
+            "height": 5.0
+        },
+        {
+            "device_id": "Device_10",
+            "device_type": "MedicalKit",
+            "operating_cost": 15.0,
+            "length": 40.0,
+            "width": 30.0,
+            "height": 20.0
+        },
+        {
+            "device_id": "Device_11",
+            "device_type": "MedicalKit",
+            "operating_cost": 15.0,
+            "length": 40.0,
+            "width": 30.0,
+            "height": 20.0
+        },
+        {
+            "device_id": "Device_12",
+            "device_type": "MedicalKit",
+            "operating_cost": 15.0,
+            "length": 40.0,
+            "width": 30.0,
+            "height": 20.0
+        },
+        {
+            "device_id": "Device_13",
+            "device_type": "MedicalKit",
+            "operating_cost": 15.0,
+            "length": 40.0,
+            "width": 30.0,
+            "height": 20.0
+        },
+        {
+            "device_id": "Device_14",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_15",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_16",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_17",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_18",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        },
+        {
+            "device_id": "Device_19",
+            "device_type": "EmergencyRaft",
+            "operating_cost": 45.0,
+            "length": 180.0,
+            "width": 80.0,
+            "height": 50.0
+        }
+    ],
+    "storages": [
+        {
+            "storage_id": "Storage_1",
+            "x": 67.88,
+            "y": 1.03,
+            "z": 2.54,
+            "device_ids": [
+                "Device_1",
+                "Device_4",
+                "Device_7",
+                "Device_10",
+                "Device_13",
+                "Device_16",
+                "Device_19"
+            ]
+        },
+        {
+            "storage_id": "Storage_2",
+            "x": 86.19,
+            "y": 10.81,
+            "z": 18.55,
+            "device_ids": [
+                "Device_2",
+                "Device_5",
+                "Device_8",
+                "Device_11",
+                "Device_14",
+                "Device_17"
+            ]
+        },
+        {
+            "storage_id": "Storage_3",
+            "x": 48.95,
+            "y": 95.27,
+            "z": 11.97,
+            "device_ids": [
+                "Device_3",
+                "Device_6",
+                "Device_9",
+                "Device_12",
+                "Device_15",
+                "Device_18"
+            ]
+        }
+    ],
+    "vehicles": [
+        {
+            "vehicle_id": "Vehicle_1",
+            "x": 79.11,
+            "y": 19.98,
+            "z": 2.29,
+            "loading_length": 250.0,
+            "loading_width": 100.0,
+            "loading_height": 100.0
+        },
+        {
+            "vehicle_id": "Vehicle_2",
+            "x": 72.36,
+            "y": 25.47,
+            "z": 12.82,
+            "loading_length": 300.0,
+            "loading_width": 100.0,
+            "loading_height": 200.0
+        },
+        {
+            "vehicle_id": "Vehicle_3",
+            "x": 11.52,
+            "y": 59.94,
+            "z": 6.76,
+            "loading_length": 200.0,
+            "loading_width": 200.0,
+            "loading_height": 150.0
+        },
+        {
+            "vehicle_id": "Vehicle_4",
+            "x": 0.76,
+            "y": 90.36,
+            "z": 2.0,
+            "loading_length": 250.0,
+            "loading_width": 200.0,
+            "loading_height": 200.0
+        }
+    ]
+}
